@@ -15,6 +15,9 @@ const API_PREFIX = '/api/asns';
  */
 
 export const fetchAsns = async ({page = 0, size = 10, sort, status, vendor, fromDate, toDate} = {}) => {
+  const normalizedFromDate = fromDate && fromDate.length === 10 ? `${fromDate}T00:00:00` : fromDate;
+  const normalizedToDate = toDate && toDate.length === 10 ? `${toDate}T23:59:59` : toDate;
+
   const { data } = await httpClient.get(`${API_PREFIX}/search`, {
     params: { // параметры url
       page,
@@ -22,8 +25,8 @@ export const fetchAsns = async ({page = 0, size = 10, sort, status, vendor, from
       ...(sort && { sort }),
       ...(status && { status }),
       ...(vendor && { vendor }),
-      ...(fromDate && { from_date: fromDate }),
-      ...(toDate && { to_date: toDate }),
+      ...(normalizedFromDate && { from_date: normalizedFromDate }),
+      ...(normalizedToDate && { to_date: normalizedToDate }),
     }
   });
   return data;
