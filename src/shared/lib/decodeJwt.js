@@ -12,6 +12,7 @@ export const decodeJwt = (token) => {
 }
 
 export const isTokenExpired = (token) => {
+  if (import.meta.env.VITE_USE_MOCK === 'true') return false;
   if (!token) return true;
   const claims = decodeJwt(token);
   if (!claims || !claims.exp) return true;

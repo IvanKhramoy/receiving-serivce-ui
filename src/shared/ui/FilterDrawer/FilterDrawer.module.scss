@@ -1,0 +1,64 @@
+@use '@/shared/styles/helpers' as *;
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: flex-start;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px);
+  animation: fadeIn 0.25s ease forwards;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: rem(20);
+  width: min(rem(320), 85vw); // не шире 85% экрана
+  height: 100%;
+  padding: rem(24);
+  background-color: var(--color-white);
+  overflow-y: auto; // скролл внутри панели
+  box-shadow: rem(4) 0 rem(16) rgba(0, 0, 0, 0.15);
+  border-radius: 0 rem(10) rem(10) 0;
+  animation: slideInLeft 0.25s ease forwards;
+}
+
+@keyframes slideInLeft {
+  from {
+    translate: -100%;
+  }
+  to {
+    translate: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.closeButton {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  @include square(rem(36));
+  border: none;
+  border-radius: rem(8);
+  background-color: var(--color-gray-1);
+  color: var(--color-dark-1);
+  font-size: rem(20);
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--transition-duration);
+
+  @include hover {
+    background-color: var(--color-gray-2);
+  }
+}

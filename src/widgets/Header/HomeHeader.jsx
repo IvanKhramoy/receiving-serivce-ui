@@ -9,7 +9,7 @@ export const HomeHeader = () => {
   return (
     <header className={styles.header}>
       <div className={`container ${styles.headerInner}`}>
-        <h1 className={styles.title}>ReceivingService</h1>
+        <h1 className={styles.title}>PizdetsSolutions</h1>
         <div className={styles.actions}>
           <UserDropdown/>
         </div>

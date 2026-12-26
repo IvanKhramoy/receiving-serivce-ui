@@ -1,0 +1,105 @@
+@use '@/shared/styles/helpers' as *;
+
+.asnsContainer {
+  padding-bottom: rem(40);
+}
+
+.filterButton {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: none;
+  border: none;
+  padding: 0;
+  gap: rem(10);
+  cursor: pointer;
+
+  @include tablet-above {
+    display: none;
+  }
+}
+
+.filterIcon {
+  @include square(rem(40));
+}
+
+.sidebarFilters {
+  width: 100%;
+}
+
+.stateMessage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: rem(16);
+  padding: rem(48) rem(24);
+  text-align: center;
+  font-size: rem(18);
+  color: var(--color-gray-5);
+  background-color: var(--color-gray-1);
+  border: var(--border);
+  border-radius: rem(12);
+
+  button {
+    padding: rem(10) rem(20);
+    font-size: rem(15);
+    font-weight: 500;
+    color: var(--color-white);
+    background-color: var(--color-dark-1);
+    border: none;
+    border-radius: rem(8);
+    cursor: pointer;
+    transition: background-color var(--transition-duration);
+
+    @include hover {
+      background-color: var(--color-dark-2);
+    }
+  }
+}
+
+.listFetching {
+  opacity: 0.6;
+  pointer-events: none;
+  transition: opacity var(--transition-duration);
+}
+
+.asnList {
+  display: flex;
+  flex-direction: column;
+  gap: rem(16);
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: rem(16);
+  margin-top: rem(24);
+  font-size: rem(15);
+  color: var(--color-dark-2);
+
+  button {
+    padding: rem(8) rem(16);
+    font-size: rem(14);
+    font-weight: 500;
+    color: var(--color-dark-1);
+    background-color: var(--color-white);
+    border: var(--border);
+    border-radius: rem(8);
+    cursor: pointer;
+    transition: background-color var(--transition-duration), border-color var(--transition-duration);
+
+    &:not(:disabled) {
+      @include hover {
+        background-color: var(--color-gray-1);
+        border-color: var(--color-gray-4);
+      }
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  }
+}

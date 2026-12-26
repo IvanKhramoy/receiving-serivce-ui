@@ -16,7 +16,6 @@ const formatDate = (dateString) => {
     return dateString;
   }
 }
-
 const AsnCard = (props) => {
   const {asn, onClick} = props;
 

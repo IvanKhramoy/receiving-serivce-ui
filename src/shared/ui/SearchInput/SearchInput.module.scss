@@ -2,10 +2,12 @@
 
 .searchForm {
   display: flex;
+  justify-content: center;
 }
 
 .searchInput {
   width: 100%;
+  max-width: rem(600);
 //  min-width: rem(100);
 //  max-width: rem(100);
 //  min-width: rem(200);

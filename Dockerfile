@@ -18,6 +18,7 @@ RUN npm run build
 # static distribution with Nginx
 FROM nginx:alpine
 
+# rewrite standard nginx config to nginx.conf
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder /app/dist /usr/share/nginx/html
 

@@ -14,7 +14,7 @@ const SearchInput = (props) => {
       <input
         type="text"
         className={styles.searchInput}
-        value = {value}
+        value = {value ?? ''}
         placeholder='search'
         onInput = {onInput}
       />

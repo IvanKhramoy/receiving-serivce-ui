@@ -1,1 +1,28 @@
 @use '@/shared/styles/helpers' as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+}
+
+.body {
+  display: flex;
+  align-items: flex-start;
+  gap: rem(24);
+  padding-top: rem(24);
+}
+
+.sidebar {
+  display: none;
+
+  @include tablet-above {
+    display: block;
+    width: rem(280);
+    flex-shrink: 0;
+  }
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}

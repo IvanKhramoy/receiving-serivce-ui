@@ -36,7 +36,7 @@ const UserDropdown = () => {
   //   useOutsideClick(dropdownRef, isExpanded, setIsExpanded);
   // }, [dropdownRef ,isExpanded]);
 
-  useOutsideClick(dropdownRef, isExpanded, setIsExpanded);
+  useOutsideClick(dropdownRef, isExpanded, () => setIsExpanded(false));
 
   const onClick = () => {
     setIsExpanded(!isExpanded);

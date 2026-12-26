@@ -20,7 +20,7 @@ const SortDropdown = (props) => {
   const selectRef = useRef(null);
   const selected = options.find((option) => option.value === value);
 
-  useOutsideClick(selectRef, isExpanded, setIsExpanded);
+  useOutsideClick(selectRef, isExpanded, () => setIsExpanded(false)); // !TODO  () => setIsExpanded(false)
 
   const handleSelect = (option) => {
     onChange(option.value);
@@ -46,7 +46,7 @@ const SortDropdown = (props) => {
           src={sortingIcon}
           alt=""
         />
-        <span className={styles.sortingTitle}>{selected?.value ?? 'Сортировка'}</span>
+        <span className={styles.sortingTitle}>{selected?.label ?? 'Сортировка'}</span>
       </button>
       <ul
         className={`${styles.optionsList} ${isExpanded ? styles.isExpanded : ''}`}
@@ -54,7 +54,7 @@ const SortDropdown = (props) => {
       >
         {options.map((option) => (
           <li
-            className={`${styles.option} ${option.label === value ? styles.selectedOption : ''}`}
+            className={`${styles.option} ${option.value === value ? styles.selectedOption : ''}`}
             onClick={() => handleSelect(option)}
             key={option.value}
             role="option"

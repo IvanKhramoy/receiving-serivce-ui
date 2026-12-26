@@ -8,7 +8,7 @@ const FilterableListLayout = (props) => {
       {toolbar}
       <div className={styles.body}>
         <aside className={styles.sidebar}>{filtersSlot}</aside>
-        <main className={styles.content}>{children}</main>
+        <div className={styles.content}>{children}</div>
       </div>
     </div>
   )

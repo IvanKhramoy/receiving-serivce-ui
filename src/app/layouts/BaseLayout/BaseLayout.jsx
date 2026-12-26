@@ -6,7 +6,7 @@ const BaseLayout = () => {
     <>
       <Outlet/>
       <footer className={styles.footer}>
-        © {new Date().getFullYear()} ReceivingService.
+        © {new Date().getFullYear()} Pizdets solutions.
       </footer>
     </>
     // Footer
