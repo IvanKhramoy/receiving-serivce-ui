@@ -1,43 +1,34 @@
 import { useState, useEffect } from 'react';
 import { useAuthStore } from '@/entities/user/model';
-import { refreshTokensRequest } from '@/entities/user/api/auth';
-import { isTokenExpired } from '@/shared/lib/decodeJwt';
+import httpClient from "@/shared/api/httpClient.js";
 
 export const useInitAuth = () => {
   const [isInitializing, setIsInitializing] = useState(true);
-  const logout = useAuthStore((state) => state.logout);
 
-  // синхронизация между вкладками
   useEffect(() => {
-    const handleStorageChange = (event) => {
-      if (event.key === 'accessToken' && !event.newValue) {
-        logout();
-      }
-    };
-    window.addEventListener('storage', handleStorageChange);
-    return () => window.removeEventListener('storage', handleStorageChange);
-  }, [logout]);
-
-  // инициализация и рефреш при старте
-  useEffect(() => {
+    let isMounted = true;
     const initAuth = async () => {
-      const { accessToken, refreshToken, setTokens, } = useAuthStore.getState();
+      const {setUser, clearUser} = useAuthStore.getState();
 
-      if (refreshToken && (!accessToken || isTokenExpired(accessToken))) {
-        try {
-          const data = await refreshTokensRequest(refreshToken);
-          setTokens(data.accessToken, data.refreshToken);
-        } catch (error) {
-          logout();
+      try {
+        const { data } = await httpClient.get('/api/auth/me');
+        if (isMounted) {
+          setUser(data); // if 200
         }
-      } else if (accessToken && isTokenExpired(accessToken)) {
-        logout();
+      } catch {
+        if (isMounted) {
+          clearUser(); // 401 / error
+        }
+      } finally {
+        if (isMounted) {
+          setIsInitializing(false);
+        }
       }
-
-      setIsInitializing(false);
     };
-
     initAuth();
+    return () => {
+      isMounted = false;
+    }
   }, []);
 
   return isInitializing;

@@ -16,26 +16,6 @@ const UserDropdown = () => {
   const logout = useAuthStore((state) => state.logout);
   const isManager = useAuthStore((state) => selectIsManager(state) || selectIsAdmin(state));
 
-  // useEffect(() => {
-  //   const handleClickOutside = (event) => {
-  //     if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-  //       setIsExpanded(false)
-  //     }
-  //   }
-  //
-  //   if (isExpanded) {
-  //     // document.addEventListener('mousedown', handleClickOutside);
-  //     document.addEventListener('pointerdown', handleClickOutside);
-  //   }
-  //   return () => {
-  //     document.removeEventListener('pointerdown', handleClickOutside);
-  //   };
-  //  }, [isExpanded]);
-
-  // useEffect(() => {
-  //   useOutsideClick(dropdownRef, isExpanded, setIsExpanded);
-  // }, [dropdownRef ,isExpanded]);
-
   useOutsideClick(dropdownRef, isExpanded, () => setIsExpanded(false));
 
   const onClick = () => {
@@ -64,9 +44,8 @@ const UserDropdown = () => {
 
       <div className={`${styles.dropdownMenu} ${isExpanded ? styles.isExpanded : ''}`} aria-hidden={!isExpanded}>
         <div className={styles.userInfo}>
-          <p className={styles.userName}>{user?.nickname || 'Пользователь'}</p>
-          <p className={styles.userRole}>{`Должность: ${user?.authorities}`}</p>
-          <p className={styles.userEmail}>{user?.email}</p>
+          <p className={styles.userName}>{user?.email || 'Пользователь'}</p>
+          <p className={styles.userRole}>{`Должность: ${user?.authorities?.join(', ')}`}</p>
         </div>
         <hr className={styles.divider}/>
         <ul className={styles.actionsList}>

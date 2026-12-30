@@ -11,7 +11,7 @@
     const [loginError, setLoginError] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
-    const setTokens = useAuthStore((state) => state.setTokens);
+    const setUser = useAuthStore((state) => state.setUser);
     const navigate = useNavigate();
 
     const handleSubmit = async (event) => {
@@ -22,11 +22,10 @@
       const formData = new FormData(event.currentTarget);
       const email = formData.get('login')?.toString().trim();
       const password = formData.get('password')?.toString();
-      console.log(email, password);
 
       try {
-        const {accessToken, refreshToken} = await loginApi(email, password);
-        setTokens(accessToken, refreshToken);
+        const user = await loginApi(email, password);
+        setUser(user);
         toast.success('Вход выполнен успешно!');
         navigate('/'); //change current URL
         // navigate('/asn');

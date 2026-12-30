@@ -11,9 +11,9 @@ const App = () => {
   const isInitializing = useInitAuth();
 
   useEffect(() => {
-    const unsub = useAuthStore.subscribe((state) => {  // subscribe — отреагировать на изменение без ререндера
-      if (!state.accessToken) {
-        queryClient.clear();
+    const unsub = useAuthStore.subscribe((state, prevState) => {  // subscribe — отреагировать на изменение без ререндера
+      if (prevState.user && !state.user) {
+        queryClient.clear(); // clear tanstack query cache (Cleaning will only work at the moment of exit)
       }
     });
     return unsub;

@@ -1,22 +1,21 @@
-import {BrowserRouter, Routes, Route, Navigate} from 'react-router-dom';
+import {BrowserRouter, Routes, Route} from 'react-router-dom';
 import ProtectedRoute from "./ProtectedRoute.jsx";
 import RoleProtectedRoute from "./RoleProtectedRoute.jsx";
 import {useAuthStore} from "@/entities/user/model";
-import {isTokenExpired} from "@/shared/lib/decodeJwt";
-
-import LoginPage from "@/pages/login";
-import HomePage from '@/pages/home';
 
 import BaseLayout from "@/app/layouts/BaseLayout/BaseLayout.jsx";
 import HomeLayout from "@/app/layouts/HomeLayout/HomeLayout.jsx";
 import ListLayout from "@/app/layouts/ListLayout/ListLayout.jsx";
+
+import LoginPage from "@/pages/login";
+import HomePage from '@/pages/home';
 import AsnListPage from "@/pages/asn-list";
 import ReceiptPage from "@/pages/receipt";
 import CreateAsnPage from "@/pages/create-asn";
 
 const Router = () => {
-  const accessToken = useAuthStore((state) => state.accessToken);
-  const isLoggedIn = accessToken && !isTokenExpired(accessToken);
+  const user = useAuthStore((state) => state.user);
+  const isLoggedIn = Boolean(user);
   return (
     // следит за адресной строкой через HistoryAPI; Routes - контейнер, смотрит на текущий URL
     <BrowserRouter>

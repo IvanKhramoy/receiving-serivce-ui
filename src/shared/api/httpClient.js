@@ -1,81 +1,61 @@
 import axios from 'axios';
-import {tokenStorage} from "./tokenStorage";
+
+const getCookie = (name) => {
+  const match = document.cookie
+    .split('; ')
+    .find((row) => row.startsWith(`${name}=`));
+  return match ? decodeURIComponent(match.split('=').slice(1).join('=')) : null;
+}
 
 const httpClient = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
+  withCredentials: true, // to send and receive cookies (APP_SESSION, XSRF-TOKEN)
 })
 
 let authHandlers = {
-  getRefreshToken: () => null,
-  onRefreshSuccess: (accessToken, refreshToken) => {
-  },
-  onRefreshFailure: () => {
-  },
+  onUnauthorized: () => {}
 };
 
 export const setAuthHandlers = (handlers) => { // to implement real handlers
   authHandlers = handlers;
 };
 
+const MUTATING_METHODS = ['post', 'put', 'patch', 'delete'];
 
-// interceptor (triggered before each request, changes the request settings before sent)
 httpClient.interceptors.request.use((config) => {
-  const isAuthEndpoint = config.url?.includes('/api/auth');
+  const method = config.method?.toLowerCase();
+  const url = config.url ?? '';
+  const isLoginRequest = url.includes('/api/auth/login');
+  const isAuthEndpoint = isLoginRequest || url.includes('/api/auth/logout');
 
-  if (!isAuthEndpoint) {
-    const accessToken = tokenStorage.getAccessToken();
-    if (accessToken) config.headers.Authorization = `Bearer ${accessToken}`; //if there's no token, don't add the header at all
+  // put XSRF-token to mutating requests (except /login)
+  if (MUTATING_METHODS.includes(method) && !isLoginRequest) {
+    const csrfToken = getCookie('XSRF-TOKEN');
+    if(csrfToken) {
+      config.headers['X-XSRF-TOKEN'] = csrfToken;
+    }
   }
-  if (['post', 'put', 'delete', 'patch'].includes(config.method?.toLowerCase())) { // нужен только для неидемпотентных запросов
+
+  // put uniq X-Id.-Key to POST-requests (except /login & /logout)
+  if (method === 'post' && !isAuthEndpoint) {
     config.headers['X-Idempotency-Key'] = crypto.randomUUID();
   }
-  // For each request via HttpClient (including login), new random UUID is generated for the idemp. header.
 
   return config;
 })
 
 httpClient.interceptors.response.use(
-  (response) => response,
-  async (error) => {
-    const originalRequest = error.config;
+  (response) => response, // pass successful responses further
+  (error) => {
+    const url = error.config?.url ?? '';
+    // /login 401 - incorrect password; /me 401 - unauthorized (-> useInitAuth)
+    const isAuthCheck = url.includes('/api/auth/login') || url.includes('/api/auth/me');
 
-    const isAuthRequest =
-      originalRequest.url?.includes('api/auth/login') ||
-      originalRequest.url?.includes('api/auth/refresh');
-
-    if (error.response?.status === 401 && !originalRequest._retry && !isAuthRequest) {
-      originalRequest._retry = true;
-
-      try {
-        const refreshToken = authHandlers.getRefreshToken();
-        if (!refreshToken) {
-          throw new Error('No refresh token available');
-        }
-
-        const {data} = await axios.post(
-          `${import.meta.env.VITE_API_BASE_URL}/api/auth/refresh`,
-          refreshToken,
-          {
-            headers: {
-              'Content-Type': 'text/plain',
-              'X-Idempotency-Key': crypto.randomUUID(),
-            }
-          }
-        );
-
-        // useAuthStore.getState().setTokens(accessToken, newRefreshToken);
-
-        authHandlers.onRefreshSuccess(data.accessToken, data.refreshToken);
-        originalRequest.headers.Authorization = `Bearer ${data.accessToken}`;
-        return httpClient(originalRequest);
-
-      } catch (refreshError) {
-        authHandlers.onRefreshFailure();
-      }
+    if (error.response?.status === 401 && !isAuthCheck) {
+      authHandlers.onUnauthorized(); // logout if 401 and not auth-check
     }
-
-    return Promise.reject(error);
+    return Promise.reject(error); // pass error further (to LoginForm / useQuery can handle it)
   }
-);
+)
 
 export default httpClient;
