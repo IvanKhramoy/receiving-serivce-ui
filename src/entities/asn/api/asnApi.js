@@ -1,7 +1,6 @@
 import httpClient from "@/shared/api/httpClient.js";
 
 const API_PREFIX = '/api/receiving-service/asns/2';
-// const API_PREFIX = '/api/receiving-service/asns';
 
 /**
  * @param {Object} params
