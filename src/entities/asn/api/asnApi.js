@@ -1,6 +1,6 @@
 import httpClient from "@/shared/api/httpClient.js";
 
-const API_PREFIX = '/api/asns';
+const API_PREFIX = '/api/receiving-service/asns/2';
 // const API_PREFIX = '/api/receiving-service/asns';
 
 /**
@@ -15,8 +15,8 @@ const API_PREFIX = '/api/asns';
  */
 
 export const fetchAsns = async ({page = 0, size = 10, sort, status, vendor, fromDate, toDate} = {}) => {
-  const normalizedFromDate = fromDate && fromDate.length === 10 ? `${fromDate}T00:00:00` : fromDate;
-  const normalizedToDate = toDate && toDate.length === 10 ? `${toDate}T23:59:59` : toDate;
+  const normalizedFromDate = fromDate && fromDate.length === 10 ? `${fromDate}T00:00:00Z` : fromDate;
+  const normalizedToDate = toDate && toDate.length === 10 ? `${toDate}T23:59:59Z` : toDate;
 
   const { data } = await httpClient.get(`${API_PREFIX}/search`, {
     params: { // параметры url

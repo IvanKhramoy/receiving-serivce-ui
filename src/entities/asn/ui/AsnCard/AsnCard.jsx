@@ -16,6 +16,7 @@ const formatDate = (dateString) => {
     return dateString;
   }
 }
+
 const AsnCard = (props) => {
   const {asn, onClick} = props;
 
@@ -23,9 +24,8 @@ const AsnCard = (props) => {
     asnNumber,
     vendorName,
     status,
-    arrivalTimeline,
-    receivingMode,
-    warehouseId
+    expectedArrivalDate,
+    actualArrivalDate,
   } = asn;
 
   const statusLabel = ASN_STATUS_LABELS[status] ?? status;
@@ -40,8 +40,6 @@ const AsnCard = (props) => {
       <header className={styles.header}>
         <div className={styles.titleGroup}>
           <h3 className={styles.asnNumber}>{`Поставка #${asnNumber}`}</h3>
-          {warehouseId &&
-            <span className={styles.warehouseId}>{`Склад: #${warehouseId}`}</span>}
         </div>
         <span className={`${styles.badge} ${statusClassName}`}>{statusLabel}</span>
       </header>
@@ -53,11 +51,14 @@ const AsnCard = (props) => {
         </div>
         <div className={styles.infoRow}>
           <span className={styles.label}>Ожидаемое время прибытия: </span>
-          <span className={styles.value}>{formatDate(arrivalTimeline?.expected)}</span>
+          <span className={styles.value}>{formatDate(expectedArrivalDate)}</span>
         </div>
-        <div className={styles.infoRow}>
-          <span className={styles.receivingMode}>Режим: {receivingMode}</span>
-        </div>
+        {actualArrivalDate && (
+          <div className={styles.infoRow}>
+            <span className={styles.label}>Фактическое время прибытия: </span>
+            <span className={styles.value}>{formatDate(actualArrivalDate)}</span>
+          </div>
+        )}
       </div>
     </article>
   )

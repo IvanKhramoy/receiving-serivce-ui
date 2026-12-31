@@ -30,7 +30,7 @@ const Router = () => {
             </Route>
 
             <Route element={<ListLayout />}>
-              <Route element={<RoleProtectedRoute allowedRoles={['MANAGER', 'ADMIN']} />}>
+              <Route element={<RoleProtectedRoute allowedRoles={['MANAGER']} />}>
                 <Route path="/asn" element={<AsnListPage />} />
                 <Route path="/asn/create" element={<CreateAsnPage />} />
                 {/*<Route path="/receipts" element={<ReceiptListPage />} />*/}
