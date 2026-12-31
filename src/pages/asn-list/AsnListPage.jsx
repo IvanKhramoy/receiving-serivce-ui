@@ -14,15 +14,13 @@ import styles from './AsnListPage.module.scss';
 
 const DEFAULT_SORT = 'arrivalTimeline.expected,desc';
 const AsnListPage = () => {
-  // const [searchQuery, setSearchQuery] = useState('');
   const [searchParams, setSearchParams] = useSearchParams();
   const [isFilterOpen, setIsFilterOpen] = useState(false);
 
-  // локальынй стейт
+  // local state
   const [searchInput, setSearchInput] = useState(searchParams.get('vendor') ?? '');
   const debouncedSearch = useDebouncedValue(searchInput, 400);
 
-  // const [expandedCardId, setExpandedCardId] = useState(null);
   const sort = searchParams.get('sort') ?? DEFAULT_SORT;
   const vendor = searchParams.get('vendor') ?? '';
   const status = searchParams.get('status') ?? '';
@@ -32,11 +30,11 @@ const AsnListPage = () => {
 
   const updateParam = (key, value) => {
     setSearchParams((prev) => {
-      const updated = new URLSearchParams(prev); // URLSP встроен в бразуер (vanilla JS).
-      // на входе:
-      // - строка ('?status=ARRIVED&page=2')
-      // - объект ({ status: 'ARRIVED', page: '2' })
-      // - другой экземпляр URLSP (prev)
+      const updated = new URLSearchParams(prev); // URLSP built-in browser (vanilla JS).
+      // input:
+      // - string ('?status=ARRIVED&page=2')
+      // - object ({ status: 'ARRIVED', page: '2' })
+      // - other URLSP (prev) exemplar
 
       if (value) {
         updated.set(key, value);
@@ -75,7 +73,7 @@ const AsnListPage = () => {
 
   const {data, isLoading, isError, isFetching, refetch} = useQuery({
     queryKey: ['asns', {sort, vendor, status, fromDate, toDate, page}],
-    queryFn: () => fetchAsns({page, size: 3, sort, vendor, status, fromDate, toDate}),
+    queryFn: () => fetchAsns({page, size: 10, sort, vendor, status, fromDate, toDate}),
     placeholderData: keepPreviousData,
   })
 
@@ -99,6 +97,8 @@ const AsnListPage = () => {
           <SearchInput
             value={searchInput}
             onInput={(e) => setSearchInput(e.target.value)}
+            placeholder="Название поставщика"
+            maxLength={50}
           />
           }
           filterSlot={
@@ -189,10 +189,5 @@ const AsnListPage = () => {
     </div>
   )
 }
-
-// что таоке refetch и откуда берется
-// как работате каждая функция
-// const asns = data?.content ?? [];
-// const totalPages = data?.totalPages ?? 0;
 
 export default AsnListPage;

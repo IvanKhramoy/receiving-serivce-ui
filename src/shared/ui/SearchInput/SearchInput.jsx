@@ -2,7 +2,7 @@ import styles from './SearchInput.module.scss';
 
 const SearchInput = (props) => {
   const {
-    value, onSubmit, onInput
+    value, onInput, placeholder = 'Поиск...', maxLength
   } = props
 
   const handleSubmit = (event) => {
@@ -15,7 +15,8 @@ const SearchInput = (props) => {
         type="text"
         className={styles.searchInput}
         value = {value ?? ''}
-        placeholder='search'
+        placeholder={placeholder}
+        maxLength={maxLength}
         onInput = {onInput}
       />
     </form>

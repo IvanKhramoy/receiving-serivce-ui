@@ -1,6 +1,5 @@
 import styles from './HomePage.module.scss';
 import {
-  selectIsAdmin,
   selectIsManager,
   useAuthStore
 } from "@/entities/user/model";
@@ -9,7 +8,7 @@ import {useNavigate} from "react-router-dom";
 const  HomePage = () => {
   const navigate = useNavigate();
   const user = useAuthStore((state) => state.user);
-  const isManager = useAuthStore((state) => selectIsManager(state) || selectIsAdmin(state));
+  const isManager = useAuthStore(selectIsManager);
 
   const isHasActiveTask = false;
 

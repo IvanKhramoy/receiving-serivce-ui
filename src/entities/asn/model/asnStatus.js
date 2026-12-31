@@ -21,10 +21,3 @@ export const ASN_FILTER_FIELDS = [
   { type: 'dateRange', fromName: 'from_date', toName: 'to_date', label: 'Дата прибытия' },
 ];
 
-/*
-export const ASN_STATUS_COLOx RS = {
-  EXPECTED: '#3b82f6',
-  ARRIVED: '#f59e0b',
-  CLOSED: '#10b981',
-  CANCELLED: '#ef4444',
-};*/

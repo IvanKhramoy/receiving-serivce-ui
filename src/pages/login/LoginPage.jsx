@@ -6,9 +6,6 @@ const LoginPage = () => {
     <>
       <header className={styles.header}>
         <div className="container">
-          {/*<div className={styles.logoWrapper}>*/}
-          {/*  <span className={styles.logoIcon}>📦</span>*/}
-          {/*</div>*/}
           <h1 className={styles.title}>Pizdets solutions</h1>
         </div>
       </header>
